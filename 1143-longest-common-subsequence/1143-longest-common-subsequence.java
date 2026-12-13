@@ -15,7 +15,7 @@ class Solution {
         if (dp[n][m] != -1) return dp[n][m];
 
         if (text1.charAt(n - 1) == text2.charAt(m - 1)) {
-            return 1 + solve (n - 1, m - 1, text1, text2, dp);
+            return dp[n][m] = 1 + solve (n - 1, m - 1, text1, text2, dp);
         }
 
         return dp[n][m] = Math.max(solve (n, m - 1, text1, text2, dp), solve (n - 1, m, text1, text2, dp));
