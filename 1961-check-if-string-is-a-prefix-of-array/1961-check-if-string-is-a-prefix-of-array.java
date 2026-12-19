@@ -6,7 +6,6 @@ class Solution {
             sb.append(word);
             if (n < sb.length()) return false;
             if (n == sb.length()) return sb.toString().indexOf(s) == 0;
-            // System.out.println(sb.toString());
         }
         return false;
     }
