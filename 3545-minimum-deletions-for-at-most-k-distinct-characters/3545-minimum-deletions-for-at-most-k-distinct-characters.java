@@ -5,17 +5,17 @@ class Solution {
         for (char ch : s.toCharArray()) {
             freq[ch - 'a']++;
         }
-
-        Arrays.sort(freq);
         
         int count = 0;
         for (int i = 0; i < 26; i++) {
             if (freq[i] > 0) count++;
         }
 
-        int ans = 0;
+        if (count <= k) return 0;
 
-        if (count <= k) return ans;
+
+        int ans = 0;
+        Arrays.sort(freq);
 
         for (int i = 0; i < 26; i++) {
             if (freq[i] > 0) {
