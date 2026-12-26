@@ -1,28 +1,14 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        Collections.sort(bulbs);
         List<Integer> ans = new ArrayList<>();
+        int toggle[] = new int[101];
 
-        int count = 1;
-        int prev = bulbs.get(0);
-        for (int i = 1; i < bulbs.size(); i++) {
-            prev = bulbs.get(i - 1);
-            int curr = bulbs.get(i);
-
-            if (prev == curr) {
-                count++;
-            }
-            else {
-                if (count % 2 == 1) {
-                    ans.add(prev);
-                }
-                count = 1;
-                prev = curr;
-            }
+        for (int bulb : bulbs) {
+            toggle[bulb]++;
         }
 
-        if (count % 2 == 1) {
-            ans.add(prev);
+        for (int i = 1; i < 101; i++) {
+            if (toggle[i] % 2 == 1) ans.add(i);
         }
 
         return ans;
